@@ -1,0 +1,20 @@
+site_name: 技术文档作品集
+site_description: 面向技术文档岗位的作品集
+site_author: jimochou
+
+theme:
+  name: material
+  language: zh
+
+markdown_extensions:
+  - toc:
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+nav:
+  - 首页: index.md
+  - httpx 快速上手: httpx-quickstart-zh.md
+  - STM32F407 环境配置: STM32F407 开发环境配置.md
+  - 故障排查记录: 故障排查记录.md
+  - 评审记录: reviews/2026-11-01-httpx-quickstart.md

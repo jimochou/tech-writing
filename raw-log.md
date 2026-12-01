@@ -161,3 +161,17 @@ python -m venv <目录>                             # 建一个独立环境
 Remove-Item -Recurse -Force <目录>            
 
 **裸 URL 后面紧跟中文，链接可能吞字。要给人点的链接，一律用 [文字](地址) 写。**
+
+## 中文锚点失效
+
+现象：mkdocs serve 提示 `contains a link '#常见问题', but there is no such anchor`
+原因：MkDocs 默认的 slugify 会删除非 ASCII 字符，中文标题变成 _1、_2
+解决：mkdocs.yml 加：
+
+markdown_extensions:
+  - toc:
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+验证：生成的 HTML 里 <h2 id="常见问题">
