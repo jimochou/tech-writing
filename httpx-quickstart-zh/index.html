@@ -1,0 +1,927 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="面向技术文档岗位的作品集">
+      
+      
+        <meta name="author" content="jimochou">
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../STM32F407%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>httpx 快速上手 - 技术文档作品集</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#httpx-快速上手中文版" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="技术文档作品集" class="md-header__button md-logo" aria-label="技术文档作品集" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            技术文档作品集
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              httpx 快速上手
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="技术文档作品集" class="md-nav__button md-logo" aria-label="技术文档作品集" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    技术文档作品集
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    httpx 快速上手
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    httpx 快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#关于本文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关于本文
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#开始之前" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始之前
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#安装" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安装
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一个请求" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一个请求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#术语表速查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语表速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#常见问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#低于-39-或提示找不到命令" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        低于 3.9 或提示找不到命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#安装卡住或出现-retrying--connectionreseterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安装卡住或出现 Retrying / ConnectionResetError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#报错-modulenotfounderror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        报错 ModuleNotFoundError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#报错-httpx-command-line-client-could-not-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        报错 httpx command line client could not run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一个请求报错-connecterror--proxyerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一个请求报错 ConnectError / ProxyError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#下一步" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下一步
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#验证情况" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        验证情况
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STM32F407%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STM32F407 环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5%E8%AE%B0%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    故障排查记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reviews/2026-11-01-httpx-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    评审记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#关于本文" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关于本文
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#开始之前" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始之前
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#安装" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安装
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#第一个请求" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一个请求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#术语表速查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语表速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#常见问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#低于-39-或提示找不到命令" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        低于 3.9 或提示找不到命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#安装卡住或出现-retrying--connectionreseterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安装卡住或出现 Retrying / ConnectionResetError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#报错-modulenotfounderror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        报错 ModuleNotFoundError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#报错-httpx-command-line-client-could-not-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        报错 httpx command line client could not run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一个请求报错-connecterror--proxyerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一个请求报错 ConnectError / ProxyError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#下一步" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下一步
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#验证情况" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        验证情况
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="httpx-快速上手中文版">httpx 快速上手（中文版）</h1>
+<p>本文用 10 分钟带你装上 httpx，并发出第一个 HTTP 请求。</p>
+<h2 id="关于本文">关于本文</h2>
+<ol>
+<li>
+<p>本文档面向对 Python 有了解，但不熟悉 HTTP 的读者。</p>
+</li>
+<li>
+<p>本文档覆盖安装、第一个请求、术语表、常见问题和验证情况。</p>
+</li>
+<li>
+<p>本文档不覆盖 Python 的安装教程。</p>
+</li>
+<li>
+<p>本文的命令都在 Windows PowerShell 中执行，代码块里只写命令本身，直接复制即可</p>
+</li>
+</ol>
+<h2 id="开始之前">开始之前</h2>
+<ul>
+<li>需要 Python 3.9 或更高版本（httpx 0.28 实际支持 3.8，但 3.8 已停止维护，本文按 3.9 起）</li>
+<li>打开终端，运行 <code>python --version</code></li>
+<li>看到 <code>Python 3.9</code> 或更高（例如 <code>Python 3.14.7</code>）就可以继续</li>
+<li>低于 3.9 或提示找不到命令，见文末 <a href="#常见问题">常见问题</a></li>
+</ul>
+<h2 id="安装">安装</h2>
+<p>在终端执行：</p>
+<pre><code class="language-powershell">python -m pip install httpx
+</code></pre>
+<p>安装完成后，最后会看到类似这一行：</p>
+<pre><code class="language-text">Successfully installed … httpx-0.28.1 …
+</code></pre>
+<p>安装过程中可能出现若干 <code>Collecting</code> / <code>Downloading</code> 行，
+也可能出现 Retrying 之类的警告——只要最后出现
+Successfully installed 且包含 httpx，就说明成功。</p>
+<p>如果最后一行是：</p>
+<pre><code class="language-text">Requirement already satisfied: httpx …
+</code></pre>
+<p>说明本机之前就已经装好，直接做下一步验证。</p>
+<p>验证一下：</p>
+<pre><code class="language-powershell">python -c &quot;import httpx; print(httpx.__version__)&quot;
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">0.28.1
+</code></pre>
+<p>输出形如 <code>0.28.x</code> 即为安装成功（以你实际看到的版本为准；本文写作时为 0.28.1）。</p>
+<h2 id="第一个请求">第一个请求</h2>
+<p>执行以下命令发送一个 GET 请求：</p>
+<pre><code class="language-powershell">python -c &quot;import httpx; r = httpx.get('https://example.com'); print(r)&quot;
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">&lt;Response [200 OK]&gt;
+</code></pre>
+<p><code>httpx.get()</code> 发送一个 GET 请求——HTTP 里最常用的方法，意思是“我要读取这个地址的内容”。</p>
+<p>输出 <code>&lt;Response [200 OK]&gt;</code> 中，200 是 HTTP 状态码，表示请求成功。</p>
+<p>如果这一步报错（例如 <code>httpx.ConnectError</code>、<code>httpx.ProxyError</code>），先确认这台机器能打开
+<a href="https://example.com">https://example.com</a>，浏览器也打不开就是网络问题，见 <a href="#常见问题">常见问题</a>。</p>
+<h2 id="术语表速查">术语表速查</h2>
+<ul>
+<li>GET：HTTP 方法之一，用于读取资源。另有 POST（提交数据）、PUT（更新）、DELETE（删除）等方法。</li>
+<li>HTTP：浏览器与服务器之间请求和响应的通信规则。</li>
+<li>状态码：服务器返回的三位数字，200 表示成功，404 表示找不到。</li>
+</ul>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="低于-39-或提示找不到命令">低于 3.9 或提示找不到命令</h3>
+<p>先运行 <code>python --version</code>，对照下面：</p>
+<table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>说明</th>
+<th>该做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弹出微软商店，或什么都不输出</td>
+<td>应用执行别名占位符</td>
+<td>设置 → 应用 → 高级应用设置 → 应用执行别名，关掉 python 的开关</td>
+</tr>
+<tr>
+<td>“无法将 python 项识别为 …”</td>
+<td>没装，或没加 PATH</td>
+<td>装 Python 时勾 <strong>Add python.exe to PATH</strong>；装完<strong>关掉终端重开</strong></td>
+</tr>
+<tr>
+<td>版本低于 3.9</td>
+<td>版本太旧</td>
+<td>到 <a href="https://www.python.org/downloads/">Python 下载页面</a> 安装 3.9 或更高版本，安装时务必勾选 “Add python.exe to PATH”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="安装卡住或出现-retrying--connectionreseterror">安装卡住或出现 Retrying / ConnectionResetError</h3>
+<p>原因：从 pypi.org 下载时网络被中断，国内网络较常见。
+pip 会自动重试，通常几分钟后仍能成功。</p>
+<p>如果一直失败，临时换国内镜像：</p>
+<pre><code class="language-powershell">python -m pip install httpx -i https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre>
+<p>想让之后的 pip 命令都走镜像（例如本文后面装 <code>httpx[cli]</code> 时），可以写入配置：</p>
+<pre><code class="language-powershell">python -m pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre>
+<h3 id="报错-modulenotfounderror">报错 ModuleNotFoundError</h3>
+<p>输出：</p>
+<pre><code class="language-text">ModuleNotFoundError: No module named 'httpx'
+</code></pre>
+<p>原因：httpx 没有装进当前的 Python 环境，通常是跳过了 <a href="#安装">安装</a> 一节。</p>
+<p>解决：回到 <a href="#安装">安装</a> 一节，按那里的命令重装一次并验证。
+若重装后仍报错，确认 <code>python --version</code> 与你安装时用的是同一个解释器。</p>
+<h3 id="报错-httpx-command-line-client-could-not-run">报错 httpx command line client could not run</h3>
+<p>如果在终端直接输入 <code>httpx</code>（而不是用 <code>python -c</code>），会看到：</p>
+<pre><code class="language-text">The httpx command line client could not run…
+</code></pre>
+<p>原因：<code>httpx</code> 命令需要额外依赖，基础安装不含命令行功能。</p>
+<p>解决：</p>
+<pre><code class="language-powershell">python -m pip install &quot;httpx[cli]&quot;
+</code></pre>
+<h3 id="第一个请求报错-connecterror--proxyerror">第一个请求报错 ConnectError / ProxyError</h3>
+<p>现象：<code>httpx.get('https://example.com')</code> 抛出 <code>httpx.ConnectError</code>、<code>httpx.ProxyError</code> 或 <code>httpx.ConnectTimeout</code>。</p>
+<p>原因：请求根本没连上。常见于断网、公司代理拦截目标站点，或代理设置（系统代理、代理环境变量）指向了不可用的地址。</p>
+<p>排查：</p>
+<ol>
+<li>用浏览器打开 <a href="https://example.com">https://example.com</a>，打不开就是网络问题</li>
+<li>
+<p>不需要代理时，清掉代理环境变量后重试：</p>
+<p><code>powershell
+Remove-Item Env:HTTPS_PROXY, Env:HTTP_PROXY -ErrorAction SilentlyContinue</code></p>
+</li>
+<li>
+<p>需要代理但地址变了，先设好再试：</p>
+<p><code>powershell
+$env:HTTPS_PROXY = "http://代理地址:端口"</code></p>
+</li>
+</ol>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>
+<p>完整功能示例：<a href="https://www.python-httpx.org/quickstart/">httpx 官方 Quickstart</a></p>
+</li>
+<li>
+<p>API 参考：<a href="https://www.python-httpx.org/api/">Developer interface</a></p>
+</li>
+<li>
+<p>异步写法：<a href="https://www.python-httpx.org/async/">Async</a></p>
+</li>
+</ul>
+<h2 id="验证情况">验证情况</h2>
+<ul>
+<li>环境：Windows 11 24H2（26100.6584）、Python 3.14.7、httpx 0.28.1</li>
+<li>验证日期：2026-11-01</li>
+<li>已完成：本人在上述环境按本文档完整执行一遍；并在全新虚拟环境中验证了安装流程</li>
+<li>未完成：尚无其他读者独立试用</li>
+<li>已知限制：仅在 Windows + PowerShell 下验证；Python 3.8–3.13 未测试</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
